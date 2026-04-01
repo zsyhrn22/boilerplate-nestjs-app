@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      target: production
+
+    env_file:
+      - ../environments/.env.staging
+
+    environment:
+      NODE_ENV: staging
+
+    restart: unless-stopped
+
+  postgres:
+    env_file:
+      - ../environments/.env.staging
+
+    restart: unless-stopped
+
+  redis:
+    env_file:
+      - ../environments/.env.staging
+
+    restart: unless-stopped

@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      target: development
+
+    command: npm run start:dev
+
+    env_file:
+      - ../environments/.env.development
+
+    environment:
+      NODE_ENV: development
+
+    volumes:
+      - /app/node_modules
+
+    develop:
+      watch:
+        - action: sync
+          path: ../src
+          target: /app/src
+        - action: sync
+          path: ../test
+          target: /app/test
+        - action: sync
+          path: ../nest-cli.json
+          target: /app/nest-cli.json
+        - action: sync
+          path: ../tsconfig.json
+          target: /app/tsconfig.json
+        - action: sync
+          path: ../tsconfig.build.json
+          target: /app/tsconfig.build.json
+        - action: rebuild
+          path: ../package.json
+        - action: rebuild
+          path: ../package-lock.json
+
+  postgres:
+    env_file:
+      - ../environments/.env.development
+
+  redis:
+    env_file:
+      - ../environments/.env.development
